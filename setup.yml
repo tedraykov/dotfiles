@@ -365,6 +365,21 @@
       loop: "{{ dotfiles }}"
       when: item.os is undefined or item.os == ansible_facts['os_family']
 
+    # Copied rather than symlinked, and never overwritten, so each machine
+    # keeps its own list of search paths.
+    - name: Ensure the tmux-sessionizer config directory exists
+      ansible.builtin.file:
+        path: "{{ home }}/.config/tmux-sessionizer"
+        state: directory
+        mode: '0755'
+
+    - name: Seed the per-machine tmux-sessionizer config
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/tmux/tmux-sessionizer.conf.example"
+        dest: "{{ home }}/.config/tmux-sessionizer/tmux-sessionizer.conf"
+        force: no
+        mode: '0644'
+
     # ==========================================
     # 6. Post-Install Hooks
     # ==========================================

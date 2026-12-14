@@ -1,0 +1,13 @@
+# Per-machine search paths for tmux-sessionizer.
+# Lives at ~/.config/tmux-sessionizer/tmux-sessionizer.conf and is not tracked
+# in the dotfiles repo, so every machine keeps its own list.
+#
+# Each entry is "path" or "path:depth". Depth is how many directory levels
+# below the path are listed; entries without one use TS_MAX_DEPTH.
+# Paths that do not exist on this machine are skipped.
+
+TS_SEARCH_PATHS=(
+    ~/dev:2
+)
+
+TS_MAX_DEPTH=1
